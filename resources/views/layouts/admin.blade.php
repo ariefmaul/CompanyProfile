@@ -18,7 +18,8 @@
         $mediaUrl = fn(?string $path) => app(\App\Services\CmsService::class)->url($path);
     @endphp
 
-    <div x-data="{ sidebar: false }" class="min-h-screen flex flex-col lg:flex-row">
+    <div x-data="{ sidebar: false }" x-cloak @keydown.escape.window="sidebar = false"
+        class="min-h-screen flex flex-col lg:flex-row">
 
         <div x-show="sidebar" x-transition:enter="transition-opacity ease-linear duration-300"
             x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
@@ -27,29 +28,32 @@
             @click="sidebar = false" style="display: none;">
         </div>
 
-        <aside
-            class="fixed inset-y-0 left-0 z-50 flex w-72 flex-col border-r border-slate-800 bg-slate-900 text-slate-200 transition-transform duration-300 ease-in-out lg:static lg:translate-x-0"
-            :class="sidebar ? 'translate-x-0' : '-translate-x-full'">
+        <aside @click.away="sidebar = false"
+            class="fixed inset-y-0 left-0 z-50 flex w-72 -translate-x-full transform flex-col border-r border-slate-800 bg-slate-900 text-slate-200 transition-transform duration-300 ease-in-out lg:static lg:z-auto lg:flex lg:translate-x-0"
+            :class="sidebar ? 'translate-x-0' : 'lg:translate-x-0'">
 
             <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-800 px-6 bg-slate-950/40">
-                <div class="flex items-center gap-3 overflow-hidden">
-                    @if ($brandLogo)
-                        <img src="{{ $mediaUrl($brandLogo) }}"
-                            class="h-8 w-8 rounded-lg object-cover ring-2 ring-white/10" alt="{{ $brandName }} logo">
+                <div class="flex items-center gap-3 overflow-hidden w-full">
+                    @if ($cleanLogoPath && is_string($cleanLogoPath))
+                        <img src="{{ $mediaUrl($cleanLogoPath) }}"
+                            class="h-9 w-9 rounded-xl object-cover ring-2 ring-white/10 bg-white p-0.5"
+                            alt="{{ $brandName }} logo">
                     @else
                         <div
-                            class="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white font-bold text-sm">
+                            class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-600 text-white font-black text-sm tracking-wide shadow-sm shadow-blue-500/20">
                             {{ substr($brandName, 0, 2) }}
                         </div>
                     @endif
                     <div class="truncate">
                         <div class="text-sm font-bold tracking-wide text-white truncate">{{ $brandName }}</div>
-                        <div class="text-[11px] font-medium text-slate-400 tracking-wider uppercase">Admin Panel</div>
+                        <div class="text-[10px] font-bold text-slate-400 tracking-widest uppercase">Admin Panel</div>
                     </div>
                 </div>
-                <button
-                    class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden transition-colors"
+
+                <button type="button"
+                    class="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-slate-700 lg:hidden"
                     @click="sidebar = false">
+                    <span class="sr-only">Close sidebar</span>
                     <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                     </svg>
@@ -60,7 +64,7 @@
 
                 @php $isDashActive = request()->routeIs('admin.dashboard'); @endphp
                 <a href="{{ route('admin.dashboard') }}"
-                    class="group flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition-all duration-200 
+                    class="group flex items-center gap-3 rounded-xl px-4 py-3 font-medium transition-all duration-200
                     {{ $isDashActive ? 'bg-blue-600 text-white shadow-md shadow-blue-600/10' : 'text-slate-400 hover:bg-slate-800/60 hover:text-white' }}">
                     <svg class="h-5 w-5 shrink-0 transition-colors {{ $isDashActive ? 'text-white' : 'text-slate-400 group-hover:text-white' }}"
                         fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -70,8 +74,8 @@
                     Dashboard
                 </a>
 
-                <div class="pt-4 pb-1 px-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">CMS Resources
-                </div>
+                <div class="pt-5 pb-1.5 px-4 text-[10px] font-bold uppercase tracking-widest text-slate-500">CMS
+                    Resources</div>
 
                 @foreach (config('cms.resources') as $key => $item)
                     @php
@@ -138,10 +142,11 @@
             <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/80 backdrop-blur-md">
                 <div class="flex h-16 items-center justify-between px-4 sm:px-6 lg:px-8">
 
-                    <button
-                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 lg:hidden shadow-sm transition-colors"
+                    <button type="button"
+                        class="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 shadow-sm transition-colors hover:bg-slate-50 lg:hidden"
                         @click="sidebar = true">
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                            stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
                         </svg>
                     </button>

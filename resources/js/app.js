@@ -6,6 +6,10 @@ import { DataTable } from 'simple-datatables';
 window.Alpine = Alpine;
 window.Swal = Swal;
 
+Alpine.data('nav', () => ({
+	open: false,
+}));
+
 document.addEventListener('DOMContentLoaded', () => {
 	document.querySelectorAll('[data-datatable]').forEach((table) => {
 		if (! table._datatable) {

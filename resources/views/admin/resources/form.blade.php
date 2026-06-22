@@ -32,11 +32,26 @@
             @method('PUT')
         @endif
 
+        @if ($errors->any())
+            <div class="mb-6 rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">
+                <div class="mb-2 font-semibold">Periksa input berikut:</div>
+                <ul class="list-disc pl-5">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <div class="grid gap-5 md:grid-cols-2">
             @foreach ($config['fields'] as $field)
                 @continue(in_array($field, ['gallery_images'], true))
                 <div class="md:col-span-2">
                     <label class="mb-2 block text-sm font-medium text-slate-700">{{ Str::headline($field) }}</label>
+
+                    @if ($errors->has($field))
+                        <p class="mb-3 text-sm font-medium text-rose-600">{{ $errors->first($field) }}</p>
+                    @endif
 
                     @if ($field === 'status')
                         <select name="status" class="w-full rounded-xl border-slate-300 px-4 py-2">
@@ -55,7 +70,7 @@
                             class="w-full rounded-xl border border-slate-300 px-4 py-2">
                         @if ($item->{$field} ?? null)
                             <div class="mt-3">
-                                <img src="{{ asset('storage/' . ltrim($item->{$field}, '/')) }}"
+                                <img src="{{ app(\App\Services\CmsService::class)->url($item->{$field}) }}"
                                     class="h-28 rounded-2xl object-cover" alt="{{ $field }}">
                             </div>
                         @endif

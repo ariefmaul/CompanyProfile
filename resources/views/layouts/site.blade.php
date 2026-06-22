@@ -13,6 +13,7 @@
         $primaryColor = $settings['primary_color'] ?? '#0F4CFF';
         $secondaryColor = $settings['secondary_color'] ?? '#29B6F6';
         $favicon = $settings['favicon'] ?? null;
+        $mediaUrl = fn(?string $path) => app(\App\Services\CmsService::class)->url($path);
     @endphp
 
     <title>
@@ -24,11 +25,10 @@
         content="{{ data_get($seo, 'meta_title', data_get($company, 'company_name', config('app.name'))) }}">
     <meta property="og:description"
         content="{{ data_get($seo, 'meta_description', data_get($company, 'about_company', '')) }}">
-    <meta property="og:image"
-        content="{{ data_get($seo, 'og_image') ? \Storage::disk('public')->url($seo->og_image) : '' }}">
+    <meta property="og:image" content="{{ data_get($seo, 'og_image') ? $mediaUrl($seo->og_image) : '' }}">
     <meta name="theme-color" content="{{ $primaryColor }}">
     @if ($favicon)
-        <link rel="icon" href="{{ asset('storage/' . ltrim($favicon, '/')) }}">
+        <link rel="icon" href="{{ $mediaUrl($favicon) }}">
     @endif
     <style>
         :root {

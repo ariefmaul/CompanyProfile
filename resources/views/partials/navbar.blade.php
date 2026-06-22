@@ -3,6 +3,7 @@
 
     $company = $site['companyProfile'] ?? null;
     $brandLogo = data_get($company, 'logo_image') ?: data_get($site['settings'] ?? [], 'company_logo');
+    $mediaUrl = fn(?string $path) => app(\App\Services\CmsService::class)->url($path);
     $links = [
         ['label' => 'Home', 'href' => '/'],
         ['label' => 'About', 'href' => '/about'],
@@ -23,7 +24,7 @@
             <a href="/" class="flex items-center gap-3 group"
                 aria-label="{{ data_get($company, 'company_name', data_get($company, 'name', config('app.name'))) }}">
                 @if ($brandLogo)
-                    <img src="{{ asset('storage/' . ltrim($brandLogo, '/')) }}"
+                    <img src="{{ $mediaUrl($brandLogo) }}"
                         class="h-11 w-11 rounded-2xl object-cover shadow-[0_12px_25px_rgba(15,76,255,0.24)] transition group-hover:scale-105"
                         alt="{{ data_get($company, 'company_name', config('app.name')) }} logo">
                 @else

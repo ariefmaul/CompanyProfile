@@ -5,6 +5,15 @@ use App\Http\Controllers\Admin\ResourceController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Storage;
+
+Route::get('/media/{path}', function (string $path) {
+    $path = ltrim($path, '/');
+
+    abort_unless(Storage::disk('public')->exists($path), 404);
+
+    return response()->file(Storage::disk('public')->path($path));
+})->where('path', '.*')->name('media');
 
 Route::middleware('track.visitors')->group(function (): void {
     Route::get('/', function () {

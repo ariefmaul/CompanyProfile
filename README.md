@@ -1,58 +1,256 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Company Profile CMS
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi **Company Profile CMS** adalah website company profile berbasis **Laravel 13** untuk menampilkan profil perusahaan, layanan, produk, portofolio, tim, testimonial, sejarah perusahaan, dan halaman statis lain yang dikelola dari panel admin.
 
-## About Laravel
+Aplikasi ini dirancang sebagai:
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Website company profile publik** untuk pengunjung
+- **CMS/admin panel** untuk mengelola konten dari database
+- **Sistem role & permission** untuk membedakan akses super admin dan admin konten
+- **Sistem upload media** untuk gambar/logo/thumbnail/galeri
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Halaman publik dinamis dari database
+- Panel admin untuk CRUD konten CMS
+- Manajemen:
+  - Company profile
+  - Contact settings
+  - Brand settings
+  - SEO settings
+  - Vision & mission
+  - Company history
+  - Logo philosophy
+  - Products
+  - Services
+  - Portfolio
+  - Team members
+  - Testimonials
+- Upload gambar dan media
+- Role & permission menggunakan Spatie
+- Tracking visitor melalui middleware
+- UI admin berbasis Tailwind CSS + Alpine.js + Flowbite
 
-## Learning Laravel
+## Teknologi yang dipakai
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- Laravel 13
+- PHP 8.3+
+- MySQL / MariaDB
+- Tailwind CSS
+- Alpine.js
+- Vite
+- Spatie Laravel Permission
+- Spatie Laravel Medialibrary
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Struktur aplikasi singkat
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- `routes/web.php` — routing publik, profile, dan admin
+- `config/cms.php` — konfigurasi resource CMS
+- `resources/views/pages/show.blade.php` — halaman publik dinamis
+- `resources/views/admin/resources/` — tampilan admin CRUD generik
+- `app/Http/Controllers/Admin/ResourceController.php` — logika CRUD CMS
+- `database/seeders/RolesAndPermissionsSeeder.php` — seed role, permission, dan akun awal
 
-## Agentic Development
+## Kebutuhan instalasi
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan perangkat Anda sudah terpasang:
+
+- PHP 8.3 atau lebih baru
+- Composer
+- Node.js dan npm
+- MySQL / MariaDB
+- Git
+
+## Instalasi dari GitHub
+
+### 1) Clone repository
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+git clone https://github.com/USERNAME/CompanyProfile.git
+cd CompanyProfile
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Ganti `USERNAME/CompanyProfile` dengan URL repository GitHub Anda.
 
-## Contributing
+### 2) Install dependency PHP
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+```
 
-## Code of Conduct
+### 3) Install dependency frontend
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+npm install
+```
 
-## Security Vulnerabilities
+### 4) Siapkan file environment
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+copy .env.example .env
+```
 
-## License
+Lalu atur konfigurasi database di file `.env`:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```env
+APP_NAME="Company Profile"
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=company_profile
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 5) Generate application key
+
+```bash
+php artisan key:generate
+```
+
+### 6) Jalankan migrasi dan seeder
+
+```bash
+php artisan migrate --seed
+```
+
+Seeder akan membuat:
+
+- role `super-admin`
+- role `admin-content`
+- permission CMS
+- akun admin awal
+- data dasar company profile dan setting awal
+
+### 7) Buat symbolic link storage
+
+```bash
+php artisan storage:link
+```
+
+### 8) Build asset frontend
+
+Untuk production atau hasil build final:
+
+```bash
+npm run build
+```
+
+Jika sedang development, gunakan:
+
+```bash
+npm run dev
+```
+
+### 9) Jalankan aplikasi
+
+```bash
+php artisan serve
+```
+
+Lalu buka:
+
+```text
+http://localhost:8000
+```
+
+## Cara cepat setup
+
+Jika Anda sudah menyiapkan file `.env` dan database, Anda juga bisa memakai script bawaan Composer:
+
+```bash
+composer run setup
+```
+
+Script ini akan menjalankan instalasi dependency, generate key, migrasi, dan build asset.
+
+## Akun login awal
+
+Setelah seed dijalankan, tersedia akun bawaan:
+
+### Super Admin
+- Email: `admin@joanna.test`
+- Password: `password`
+
+### Content Admin
+- Email: `content@joanna.test`
+- Password: `password`
+
+> Setelah login pertama, sangat disarankan mengganti password bawaan.
+
+## Cara penggunaan
+
+### Untuk pengunjung
+
+- Buka website utama
+- Navigasi ke halaman seperti About, Services, Products, Portfolio, Contact, dan lain-lain
+- Konten halaman diambil dari data CMS
+
+### Untuk admin
+
+1. Login menggunakan akun admin
+2. Buka panel admin
+3. Kelola data melalui menu CMS di sidebar
+4. Tambah, ubah, atau hapus konten sesuai kebutuhan
+5. Upload gambar bila field mendukung media
+
+### Menu admin yang tersedia
+
+- Company Information
+- Contact Information
+- Brand Settings
+- SEO Settings
+- Visions
+- Missions
+- Company History
+- Logo Philosophy
+- Products
+- Services
+- Portfolio
+- Team Members
+- Testimonials
+
+### Profile settings
+
+Halaman profil pengguna tersedia di:
+
+```text
+/profile
+```
+
+Di halaman ini pengguna dapat:
+
+- mengubah nama dan email
+- mengganti password
+- menghapus akun
+
+## Alur kerja admin CMS
+
+- Data resource diatur dari `config/cms.php`
+- Panel admin membaca konfigurasi tersebut secara otomatis
+- Form create/edit mengikuti field dan rule yang sudah didefinisikan
+- Gambar disimpan ke storage dan ditampilkan melalui layanan media Laravel
+
+## Tips development
+
+- Gunakan `npm run dev` saat mengerjakan frontend
+- Gunakan `php artisan test` untuk menjalankan test suite
+- Gunakan `php artisan optimize:clear` jika cache konfigurasi atau view terasa tidak sinkron
+
+## Testing
+
+```bash
+php artisan test
+```
+
+## Catatan
+
+- Aplikasi ini menggunakan role-based access control
+- Beberapa halaman publik bergantung pada data CMS yang ada di database
+- Jika gambar tidak muncul di Windows/Laragon, pastikan `php artisan storage:link` sudah dijalankan
+
+## Lisensi
+
+Proyek ini menggunakan lisensi MIT.

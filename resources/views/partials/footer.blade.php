@@ -3,6 +3,7 @@
     $contact = $site['contact'] ?? null;
     $settings = $site['settings'] ?? [];
     $brandLogo = data_get($company, 'logo_image') ?: data_get($settings, 'company_logo');
+    $mediaUrl = fn(?string $path) => app(\App\Services\CmsService::class)->url($path);
 @endphp
 
 <footer class="border-t border-[#29B6F6]/15 bg-white/75 backdrop-blur-xl">
@@ -11,8 +12,7 @@
             <div>
                 <div class="flex items-center gap-3">
                     @if ($brandLogo)
-                        <img src="{{ asset('storage/' . ltrim($brandLogo, '/')) }}"
-                            class="h-11 w-11 rounded-2xl object-cover"
+                        <img src="{{ $mediaUrl($brandLogo) }}" class="h-11 w-11 rounded-2xl object-cover"
                             alt="{{ data_get($company, 'company_name', config('app.name')) }} logo">
                     @endif
                     <div class="text-lg font-semibold text-[#0A1F44]">

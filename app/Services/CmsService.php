@@ -56,7 +56,7 @@ class CmsService
 
     public function url(?string $path): ?string
     {
-        return $path ? asset('storage/'.ltrim($path, '/')) : null;
+        return $path ? route('media', ['path' => ltrim($path, '/')]) : null;
     }
 
     public function setting(string $key, mixed $default = null): mixed

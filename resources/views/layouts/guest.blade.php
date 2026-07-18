@@ -101,11 +101,16 @@
                         <div class="flex items-center gap-3">
                             <div
                                 class="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-sm shadow-blue-600/20">
-                                <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"
-                                    stroke-width="2.5">
-                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm-7.5 8.25A8.25 8.25 0 1119.75 12a8.25 8.25 0 01-12.25 7.25z" />
-                                </svg>
+                                @if ($brandLogo)
+                                    <img src="{{ $mediaUrl($brandLogo) }}"
+                                        class="h-10 w-10 rounded-xl object-cover ring-2 ring-slate-200"
+                                        alt="{{ $brandName }} logo">
+                                @else
+                                    <div
+                                        class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-sm font-bold text-white">
+                                        {{ substr($brandName, 0, 2) }}
+                                    </div>
+                                @endif
                             </div>
                             <div>
                                 <div class="text-[11px] font-bold uppercase tracking-[0.32em] text-slate-400">

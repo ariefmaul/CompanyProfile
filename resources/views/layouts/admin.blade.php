@@ -34,6 +34,9 @@
 
             <div class="flex h-16 shrink-0 items-center justify-between border-b border-slate-800 px-6 bg-slate-950/40">
                 <div class="flex items-center gap-3 overflow-hidden w-full">
+                    @php
+                        $cleanLogoPath = $brandLogo;
+                    @endphp
                     @if ($cleanLogoPath && is_string($cleanLogoPath))
                         <img src="{{ $mediaUrl($cleanLogoPath) }}"
                             class="h-9 w-9 rounded-xl object-cover ring-2 ring-white/10 bg-white p-0.5"
